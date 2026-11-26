@@ -75,6 +75,10 @@ export const translations = {
     "home.online": "Online",
     "home.offline": "Offline",
 
+    // ---- footer ----
+    "footer.legal": "Legal",
+    "footer.contactTitle": "Contact",
+
     // ---- login ----
     "login.welcomeBack": "Welcome back",
     "login.email": "Email",
@@ -85,6 +89,30 @@ export const translations = {
     "login.signUp": "Sign up",
     "login.failed": "Login failed",
     "login.connectError": "Could not connect to the server",
+    "login.forgotPassword": "Forgot password?",
+
+    // ---- forgot password ----
+    "fp.title": "Forgot your password?",
+    "fp.subtitle": "Enter the email you signed up with and we'll send you a reset link.",
+    "fp.submit": "Send reset link",
+    "fp.submitting": "Sending...",
+    "fp.success": "We send you a reset link to your email check your inbox or spam. ",
+    "fp.backToLogin": "Back to login",
+
+    // ---- reset password ----
+    "rp.title": "Reset your password",
+    "rp.subtitle": "Choose a new password for your account.",
+    "rp.newPassword": "New password",
+    "rp.confirmPassword": "Confirm password",
+    "rp.submit": "Reset password",
+    "rp.submitting": "Resetting...",
+    "rp.success": "Password reset successfully. Redirecting to login...",
+    "rp.errMismatch": "Passwords do not match.",
+    "rp.errShort": "Password must be at least 6 characters.",
+    "rp.errInvalid": "Invalid or expired reset token.",
+    "rp.errGeneric": "Something went wrong. Please try again.",
+    "rp.missingToken": "Missing reset token.",
+    "rp.backToLogin": "Back to login",
 
     // ---- register ----
     "register.createAccount": "Create your account",
@@ -507,7 +535,9 @@ export const translations = {
     "aAnalytics.recent": "Recent Package Purchases",
     "aAnalytics.noRecent": "No recent purchases",
     "aAnalytics.minLine": "{minutes} minutes · {date}",
-        "legal.privacyTitle": "Privacy Policy",
+
+    // ---- legal ----
+    "legal.privacyTitle": "Privacy Policy",
     "legal.termsTitle": "Terms of Service",
     "legal.lastUpdated": "Last updated: {date}",
     "legal.draftNotice": "This is a working draft. A final version reviewed by legal counsel will replace it before public launch.",
@@ -517,7 +547,9 @@ export const translations = {
     "register.agreeAnd": "and",
     "register.agreePrivacy": "Privacy Policy",
     "register.agreeErr": "You must accept the Terms and Privacy Policy to continue.",
-        "tpay.title": "Payments",
+
+    // ---- teacher payments ----
+    "tpay.title": "Payments",
     "tpay.subtitle": "Track your teaching earnings and request payouts.",
     "tpay.available": "Available",
     "tpay.pending": "Pending",
@@ -580,7 +612,6 @@ export const translations = {
     "common.failedToLoad": "Échec du chargement",
     "common.backToDashboard": "← Retour au tableau de bord",
 
-
     // ---- language toggle ----
     "lang.switchTo": "Changer de langue",
 
@@ -625,6 +656,10 @@ export const translations = {
     "home.online": "En ligne",
     "home.offline": "Hors ligne",
 
+    // ---- footer ----
+    "footer.legal": "Mentions légales",
+    "footer.contactTitle": "Contact",
+
     // ---- login ----
     "login.welcomeBack": "Bon retour",
     "login.email": "E-mail",
@@ -635,6 +670,30 @@ export const translations = {
     "login.signUp": "S'inscrire",
     "login.failed": "Échec de la connexion",
     "login.connectError": "Impossible de se connecter au serveur",
+    "login.forgotPassword": "Mot de passe oublié ?",
+
+    // ---- forgot password ----
+    "fp.title": "Mot de passe oublié ?",
+    "fp.subtitle": "Entrez l'adresse e-mail avec laquelle vous vous êtes inscrit et nous vous enverrons un lien de réinitialisation.",
+    "fp.submit": "Envoyer le lien de réinitialisation",
+    "fp.submitting": "Envoi...",
+    "fp.success": "Nous vous envoyons un lien de réinitialisation par e-mail ; vérifiez votre boîte de réception ou vos courriers indésirables.",
+    "fp.backToLogin": "Retour à la connexion",
+
+    // ---- reset password ----
+    "rp.title": "Réinitialiser votre mot de passe",
+    "rp.subtitle": "Choisissez un nouveau mot de passe pour votre compte.",
+    "rp.newPassword": "Nouveau mot de passe",
+    "rp.confirmPassword": "Confirmer le mot de passe",
+    "rp.submit": "Réinitialiser le mot de passe",
+    "rp.submitting": "Réinitialisation...",
+    "rp.success": "Mot de passe réinitialisé avec succès. Redirection vers la connexion...",
+    "rp.errMismatch": "Les mots de passe ne correspondent pas.",
+    "rp.errShort": "Le mot de passe doit contenir au moins 6 caractères.",
+    "rp.errInvalid": "Lien de réinitialisation invalide ou expiré.",
+    "rp.errGeneric": "Une erreur est survenue. Veuillez réessayer.",
+    "rp.missingToken": "Lien de réinitialisation manquant.",
+    "rp.backToLogin": "Retour à la connexion",
 
     // ---- register ----
     "register.createAccount": "Créez votre compte",
@@ -1057,7 +1116,9 @@ export const translations = {
     "aAnalytics.recent": "Achats de forfaits récents",
     "aAnalytics.noRecent": "Aucun achat récent",
     "aAnalytics.minLine": "{minutes} minutes · {date}",
-        "legal.privacyTitle": "Politique de confidentialité",
+
+    // ---- legal ----
+    "legal.privacyTitle": "Politique de confidentialité",
     "legal.termsTitle": "Conditions d'utilisation",
     "legal.lastUpdated": "Dernière mise à jour : {date}",
     "legal.draftNotice": "Ceci est un projet de travail. Une version finale examinée par un juriste la remplacera avant le lancement public.",
@@ -1067,7 +1128,9 @@ export const translations = {
     "register.agreeAnd": "et la",
     "register.agreePrivacy": "Politique de confidentialité",
     "register.agreeErr": "Vous devez accepter les Conditions et la Politique de confidentialité pour continuer.",
-  },    "tpay.title": "Paiements",
+
+    // ---- teacher payments ----
+    "tpay.title": "Paiements",
     "tpay.subtitle": "Suivez vos gains d'enseignement et demandez des versements.",
     "tpay.available": "Disponible",
     "tpay.pending": "En attente",
@@ -1110,6 +1173,7 @@ export const translations = {
     "atp.reject": "Rejeter",
     "atp.none": "Aucune demande",
     "atp.notSet": "Non défini",
+  },
 
   // ============================================================
   // ARABIC
@@ -1173,6 +1237,10 @@ export const translations = {
     "home.online": "متصل",
     "home.offline": "غير متصل",
 
+    // ---- footer ----
+    "footer.legal": "قانوني",
+    "footer.contactTitle": "اتصل بنا",
+
     // ---- login ----
     "login.welcomeBack": "مرحبًا بعودتك",
     "login.email": "البريد الإلكتروني",
@@ -1183,6 +1251,30 @@ export const translations = {
     "login.signUp": "أنشئ حسابًا",
     "login.failed": "فشل تسجيل الدخول",
     "login.connectError": "تعذر الاتصال بالخادم",
+    "login.forgotPassword": "نسيت كلمة المرور؟",
+
+    // ---- forgot password ----
+    "fp.title": "هل نسيت كلمة المرور؟",
+    "fp.subtitle": "أدخل البريد الإلكتروني الذي سجلت به وسنرسل لك رابط إعادة التعيين.",
+    "fp.submit": "إرسال رابط إعادة التعيين",
+    "fp.submitting": "جارٍ الإرسال...",
+    "fp.success": "سنرسل رابط إعادة التعيين إلى بريدك الإلكتروني؛ يرجى التحقق من صندوق الوارد أو مجلد الرسائل غير المرغوب فيها.",
+    "fp.backToLogin": "العودة إلى تسجيل الدخول",
+
+    // ---- reset password ----
+    "rp.title": "إعادة تعيين كلمة المرور",
+    "rp.subtitle": "اختر كلمة مرور جديدة لحسابك.",
+    "rp.newPassword": "كلمة المرور الجديدة",
+    "rp.confirmPassword": "تأكيد كلمة المرور",
+    "rp.submit": "إعادة تعيين كلمة المرور",
+    "rp.submitting": "جارٍ إعادة التعيين...",
+    "rp.success": "تمت إعادة تعيين كلمة المرور بنجاح. جارٍ التحويل إلى تسجيل الدخول...",
+    "rp.errMismatch": "كلمتا المرور غير متطابقتين.",
+    "rp.errShort": "يجب أن تكون كلمة المرور 6 أحرف على الأقل.",
+    "rp.errInvalid": "رابط إعادة التعيين غير صالح أو منتهي الصلاحية.",
+    "rp.errGeneric": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "rp.missingToken": "رابط إعادة التعيين مفقود.",
+    "rp.backToLogin": "العودة إلى تسجيل الدخول",
 
     // ---- register ----
     "register.createAccount": "أنشئ حسابك",
@@ -1605,7 +1697,9 @@ export const translations = {
     "aAnalytics.recent": "أحدث عمليات شراء الباقات",
     "aAnalytics.noRecent": "لا توجد مشتريات حديثة",
     "aAnalytics.minLine": "{minutes} دقيقة · {date}",
-        "legal.privacyTitle": "سياسة الخصوصية",
+
+    // ---- legal ----
+    "legal.privacyTitle": "سياسة الخصوصية",
     "legal.termsTitle": "شروط الخدمة",
     "legal.lastUpdated": "آخر تحديث: {date}",
     "legal.draftNotice": "هذه مسودة عمل. سيتم استبدالها بنسخة نهائية تمت مراجعتها قانونيًا قبل الإطلاق العام.",
@@ -1615,7 +1709,9 @@ export const translations = {
     "register.agreeAnd": "و",
     "register.agreePrivacy": "سياسة الخصوصية",
     "register.agreeErr": "يجب الموافقة على الشروط وسياسة الخصوصية للمتابعة.",
-        "tpay.title": "المدفوعات",
+
+    // ---- teacher payments ----
+    "tpay.title": "المدفوعات",
     "tpay.subtitle": "تابع أرباحك من التدريس واطلب الدفعات.",
     "tpay.available": "متاح",
     "tpay.pending": "قيد الانتظار",

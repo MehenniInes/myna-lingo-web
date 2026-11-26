@@ -7,7 +7,8 @@ import {
   useState,
   ReactNode,
 } from "react";
-import { Locale, LOCALE_DIR, t as translate, TranslationKey } from "@/lib/i18n";
+// ↓ changed from "@/lib/i18n" to "@/lib/i18n-home" to enable the new homepage keys
+import { Locale, LOCALE_DIR, t as translate, TranslationKey } from "@/lib/i18n-home";
 
 interface LanguageContextType {
   locale: Locale;
