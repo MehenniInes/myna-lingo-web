@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/app/language-provider";
 import { Sparkles, ArrowRight } from "lucide-react";
+import TextReveal from "@/components/ui/TextReveal";
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -15,7 +16,7 @@ export default function Hero() {
             {t("home.heroBadge")}
           </span>
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-myna-charcoal mt-4 leading-tight">
-            {t("home.heroTitle")}
+            <TextReveal text={t("home.heroTitle")} />
           </h1>
           <p className="text-lg text-myna-charcoal/70 mt-4 max-w-lg">
             {t("home.heroSubtitle")}

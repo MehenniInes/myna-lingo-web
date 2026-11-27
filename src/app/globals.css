@@ -2,17 +2,17 @@
 
 @theme {
   --font-sans: "DM Sans", "Noto Sans Arabic", sans-serif;
-  --font-display: "Fraunces", serif;
+  --font-display: "Fraunces", "Noto Sans Arabic", serif;
   --font-arabic: "Noto Sans Arabic", sans-serif;
 
-  /* Existing tokens — kept so all other pages keep working */
+  /* Existing tokens: kept so all other pages keep working */
   --color-myna-yellow: #F7B928;
   --color-myna-orange: #F26522;
   --color-myna-charcoal: #2A211C;
   --color-myna-cream: #FFFDF5;
   --color-myna-white: #FFFFFF;
 
-  /* New tokens for the landing page */
+  /* Landing page tokens */
   --color-myna-yellow-light: #FFE382;
   --color-myna-brown: #2B1810;
   --color-myna-terracotta: #D96B27;
@@ -27,6 +27,15 @@
   --shadow-myna-glow: 0 0 25px rgba(247, 185, 40, 0.4);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* Anchor links don't hide under the sticky navbar */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   background-color: var(--color-myna-cream);
   color: var(--color-myna-charcoal);
@@ -34,6 +43,11 @@ body {
 }
 
 [dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+/* Fraunces has no Arabic glyphs: use the Arabic font in RTL */
+[dir="rtl"] .font-display {
   font-family: var(--font-arabic);
 }
 
@@ -59,3 +73,30 @@ body {
   to   { transform: rotate(360deg); }
 }
 .logo-spin { animation: logo-spin 0.8s ease-in-out; }
+
+/* Gentle floating effect for the hero visual */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-y, .pulse-ring, .logo-spin { animation: none; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
