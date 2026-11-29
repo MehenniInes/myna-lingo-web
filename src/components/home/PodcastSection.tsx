@@ -1,68 +1,53 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/app/language-provider";
-import { FEATURED_PODCASTS } from "@/data/homepage-mock";
-import { ArrowRight, Headphones, Clock } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import Arrow from "./Arrow";
+
+// SAMPLE data: replace with real podcasts from your API later
+const PODCASTS = [
+  { id: 1, code: "EN", langKey: "home.langEn", levelKey: "home.podcastLevelBeginner", title: "Ordering at a café", words: 12 },
+  { id: 2, code: "FR", langKey: "home.langFr", levelKey: "home.podcastLevelIntermediate", title: "Au marché", words: 18 },
+  { id: 3, code: "ES", langKey: "home.langEs", levelKey: "home.podcastLevelAdvanced", title: "Viajar en tren", words: 24 },
+  { id: 4, code: "DE", langKey: "home.langDe", levelKey: "home.podcastLevelBeginner", title: "Beim Bäcker", words: 10 },
+] as const;
 
 export default function PodcastSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="podcasts" className="px-6 py-16">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-xl mx-auto">
-          <span className="inline-block px-3 py-1.5 rounded-full bg-myna-orange/10 text-myna-orange text-xs font-bold uppercase tracking-wider">
-            {t("home.podcastsBadge")}
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-myna-charcoal mt-3">
-            {t("home.podcastsTitle")}
-          </h2>
-          <p className="text-myna-charcoal/60 mt-3">
-            {t("home.podcastsSubtitle")}
-          </p>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {FEATURED_PODCASTS.map((p) => (
-            <div
+    <section className="section course-section" id="podcasts">
+      <div className="page-container">
+        <SectionHeading
+          eyebrow={t("home.podcastsBadge")}
+          title={t("home.podcastsTitle")}
+          copy={t("home.podcastsSubtitle")}
+          action={{ label: t("home.viewAllPodcasts"), href: "/podcasts" }}
+        />
+        <div className="course-grid">
+          {PODCASTS.map((p, i) => (
+            <Link
+              href="/podcasts"
+              className={`course-card course-t${i + 1}`}
+              data-reveal
               key={p.id}
-              className="bg-white rounded-3xl shadow-sm overflow-hidden flex flex-col"
+              style={{ animationDelay: `${i * 0.08}s` }}
             >
-              <div className="relative aspect-[16/9] bg-gradient-to-br from-myna-yellow/70 to-myna-orange/30 flex items-center justify-center">
-                <span className="text-5xl" aria-hidden>
-                  {p.emoji}
-                </span>
-                <span className="absolute top-3 end-3 bg-myna-charcoal text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1">
-                  <Clock size={10} />
-                  {t("home.podcastMin", { n: p.durationMin })}
-                </span>
+              <div className="course-cover">
+                <span>{p.code}</span>
+                <i>{String(i + 1).padStart(2, "0")}</i>
               </div>
-              <div className="p-5 flex flex-col flex-1">
-                <div className="flex items-center gap-2 text-xs text-myna-charcoal/50 font-semibold">
-                  <span>{p.language}</span>
-                  <span aria-hidden>·</span>
-                  <span>{t(p.levelKey)}</span>
-                </div>
-                <h3 className="font-display font-bold text-lg text-myna-charcoal mt-1 truncate">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-myna-orange font-semibold mt-2 flex items-center gap-1">
-                  <Headphones size={14} />
-                  {t("home.podcastVocabCount", { n: p.vocabCount })}
-                </p>
+              <p className="course-meta">
+                {t(p.langKey)} · {t(p.levelKey)}
+              </p>
+              <h3>{p.title}</h3>
+              <div className="course-bottom">
+                <span>{t("home.podcastVocabCount", { n: p.words })}</span>
+                <Arrow />
               </div>
-            </div>
+            </Link>
           ))}
-        </div>
-
-        <div className="text-center mt-10">
-          <a
-            href="/podcasts"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-myna-charcoal text-white font-semibold text-sm hover:bg-myna-charcoal/90 transition"
-          >
-            {t("home.viewAllPodcasts")}
-            <ArrowRight size={14} />
-          </a>
         </div>
       </div>
     </section>

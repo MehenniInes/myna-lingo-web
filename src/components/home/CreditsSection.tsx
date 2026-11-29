@@ -1,59 +1,47 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/app/language-provider";
-import { Wallet, Timer, Ban } from "lucide-react";
-import type { TranslationKey } from "@/lib/i18n-home";
-
-type Row = {
-  icon: typeof Wallet;
-  step: string;
-  titleKey: TranslationKey;
-  bodyKey: TranslationKey;
-};
-
-const ROWS: Row[] = [
-  { icon: Wallet, step: "1", titleKey: "home.creditsHow1Title", bodyKey: "home.creditsHow1Body" },
-  { icon: Timer, step: "2", titleKey: "home.creditsHow2Title", bodyKey: "home.creditsHow2Body" },
-  { icon: Ban, step: "3", titleKey: "home.creditsHow3Title", bodyKey: "home.creditsHow3Body" },
-];
+import Arrow from "./Arrow";
 
 export default function CreditsSection() {
   const { t } = useLanguage();
 
-  return (
-    <section id="credits" className="px-6 py-16 bg-white/60">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center max-w-xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-myna-charcoal">
-            {t("home.creditsTitle")}
-          </h2>
-          <p className="text-myna-charcoal/60 mt-3">
-            {t("home.creditsSubtitle")}
-          </p>
-        </div>
+  const points = [
+    [t("home.creditsHow1Title"), t("home.creditsHow1Body")],
+    [t("home.creditsHow2Title"), t("home.creditsHow2Body")],
+    [t("home.creditsHow3Title"), t("home.creditsHow3Body")],
+  ];
 
-        <div className="mt-10 grid gap-4">
-          {ROWS.map((r) => {
-            const Icon = r.icon;
-            return (
-              <div
-                key={r.step}
-                className="bg-white rounded-2xl shadow-sm p-5 flex items-start gap-4"
-              >
-                <div className="w-11 h-11 rounded-xl bg-myna-orange/10 text-myna-orange flex items-center justify-center shrink-0">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <h3 className="font-display font-bold text-base text-myna-charcoal">
-                    {t(r.titleKey)}
-                  </h3>
-                  <p className="text-sm text-myna-charcoal/60 mt-1 leading-relaxed">
-                    {t(r.bodyKey)}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+  return (
+    <section className="section credits-section" id="credits">
+      <div className="page-container credits-card" data-reveal>
+        <div>
+          <p className="eyebrow">{t("home.creditsEyebrow")}</p>
+          <h2>{t("home.creditsTitle")}</h2>
+          <p>{t("home.creditsSubtitle")}</p>
+          <ul className="credit-points">
+            {points.map(([title, copy]) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <span>{copy}</span>
+              </li>
+            ))}
+          </ul>
+          <Link className="inline-link" href="/faq">
+            {t("home.creditsLink")} <Arrow />
+          </Link>
+        </div>
+        <div className="credit-visual" aria-hidden="true">
+          <div className="credit-coin">M</div>
+          <div className="credit-receipt">
+            <span>{t("home.creditBalance")}</span>
+            <strong>120</strong>
+            <i />
+            <small>{t("home.creditLive")}</small>
+            <b>{t("home.creditSpent")}</b>
+            <p className="credit-example">{t("home.creditExample")}</p>
+          </div>
         </div>
       </div>
     </section>

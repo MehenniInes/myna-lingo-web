@@ -1,42 +1,62 @@
 "use client";
 
+import { CircleHelp, Image as ImageIcon, Shuffle, Type } from "lucide-react";
 import { useLanguage } from "@/app/language-provider";
-import { IN_CALL_GAMES } from "@/data/homepage-mock";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 export default function CallGames() {
   const { t } = useLanguage();
 
-  return (
-    <section id="games" className="px-6 py-16 bg-white/60">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-xl mx-auto">
-          <span className="inline-block px-3 py-1.5 rounded-full bg-myna-yellow/60 text-myna-charcoal text-xs font-bold uppercase tracking-wider">
-            {t("home.gamesBadge")}
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-myna-charcoal mt-3">
-            {t("home.gamesTitle")}
-          </h2>
-          <p className="text-myna-charcoal/60 mt-3">{t("home.gamesSubtitle")}</p>
-        </div>
+  const games = [
+    {
+      icon: Shuffle,
+      title: t("home.gameWordMatchTitle"),
+      body: t("home.gameWordMatchBody"),
+    },
+    {
+      icon: CircleHelp,
+      title: t("home.gameQuizTitle"),
+      body: t("home.gameQuizBody"),
+    },
+    {
+      icon: ImageIcon,
+      title: t("home.gamePictureTitle"),
+      body: t("home.gamePictureBody"),
+    },
+    {
+      icon: Type,
+      title: t("home.gameSentenceTitle"),
+      body: t("home.gameSentenceBody"),
+    },
+  ];
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {IN_CALL_GAMES.map((g) => (
-            <div
-              key={g.id}
-              className="bg-white rounded-3xl shadow-sm p-6 text-center"
-            >
-              <div className="text-4xl mb-3" aria-hidden>
-                {g.emoji}
+  return (
+    <section id="games" className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeading
+          eyebrow={t("home.gamesBadge")}
+          title={t("home.gamesTitle")}
+          subtitle={t("home.gamesSubtitle")}
+        />
+
+        <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {games.map(({ icon: Icon, title, body }) => (
+            <StaggerItem key={title}>
+              <div className="h-full rounded-2xl border border-myna-brown/10 bg-myna-cream p-6 transition hover:-translate-y-1 hover:shadow-myna">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-myna-brown text-myna-yellow">
+                  <Icon size={22} />
+                </span>
+                <h3 className="mt-5 text-base font-semibold text-myna-brown">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-myna-charcoal/70">
+                  {body}
+                </p>
               </div>
-              <h3 className="font-display font-bold text-base text-myna-charcoal">
-                {t(g.titleKey)}
-              </h3>
-              <p className="text-sm text-myna-charcoal/60 mt-2 leading-relaxed">
-                {t(g.bodyKey)}
-              </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
