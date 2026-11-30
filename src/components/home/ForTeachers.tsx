@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/app/language-provider";
 import Arrow from "./Arrow";
 
-// TODO: confirm this is the real path of the teacher application wizard
-const APPLY_HREF = "/become-teacher";
+const APPLY_HREF = "/become-a-teacher";
 
 export default function ForTeachers() {
   const { t } = useLanguage();
